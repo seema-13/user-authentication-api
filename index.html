@@ -1,0 +1,152 @@
+<!-- Save this file as index.html and open in a browser or upload -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Simple Auth Demo (HTML + CSS)</title>
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --accent:#7c3aed;
+      --muted:#94a3b8;
+      --glass: rgba(255,255,255,0.04);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg,#071029 0%, #071226 60%), radial-gradient(600px 600px at 10% 10%, rgba(124,58,237,0.06), transparent);
+      color:#e6eef8;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:32px;
+    }
+
+    .wrap{
+      width:100%;
+      max-width:920px;
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:28px;
+      align-items:center;
+    }
+
+    .panel {
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.02));
+      border-radius:14px;
+      padding:28px;
+      box-shadow: 0 6px 24px rgba(2,6,23,0.7);
+      border: 1px solid rgba(255,255,255,0.03);
+    }
+
+    .hero{
+      padding:40px;
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+      align-items:flex-start;
+    }
+    .logo{
+      font-weight:700;
+      font-size:20px;
+      color:var(--accent);
+      letter-spacing:0.6px;
+    }
+    h1{margin:0;font-size:28px;line-height:1.05}
+    p.lead{margin:0;color:var(--muted)}
+
+    form{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+    label{font-size:13px;color:var(--muted);display:block}
+    input[type="text"], input[type="email"], input[type="password"]{
+      width:100%;
+      padding:10px 12px;
+      background:var(--glass);
+      border:1px solid rgba(255,255,255,0.03);
+      border-radius:8px;
+      color:inherit;
+      outline:none;
+    }
+    .row{display:flex;gap:8px}
+    .btn{
+      padding:10px 14px;
+      border-radius:10px;
+      border:0;
+      cursor:pointer;
+      font-weight:600;
+    }
+    .btn-primary{
+      background: linear-gradient(90deg, var(--accent), #5b21b6);
+      color:white;
+      box-shadow: 0 6px 18px rgba(99,102,241,0.12);
+    }
+    .btn-ghost{
+      background:transparent;
+      color:var(--muted);
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    .small{font-size:13px;color:var(--muted)}
+    .switch { text-decoration:underline; cursor:pointer; color:var(--accent) }
+
+    /* user card */
+    .user-card{
+      margin-top:14px;
+      padding:12px;
+      border-radius:10px;
+      background: rgba(124,58,237,0.06);
+      border:1px solid rgba(124,58,237,0.06);
+      color: #dbeafe;
+      font-size:14px;
+    }
+
+    footer{margin-top:18px;color:var(--muted);font-size:13px}
+
+    /* responsive */
+    @media (max-width:920px){
+      .wrap{grid-template-columns:1fr; padding: 8px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="panel hero">
+      <div class="logo">Internship — Simple Auth</div>
+      <h1>One-file HTML + CSS Authentication Demo</h1>
+      <p class="lead">Register and login using local browser storage (easy to upload). No server required — perfect for assignment submission.</p>
+
+      <div style="display:flex;gap:12px;margin-top:18px">
+        <div style="min-width:120px">
+          <strong>How to use</strong>
+          <div class="small" style="margin-top:6px">• Fill Register to create a user<br>• Use Login to get a simulated token<br>• Click "Profile" to view saved user</div>
+        </div>
+      </div>
+
+      <div style="margin-top:18px" id="statusArea"></div>
+
+      <footer>Save this file and upload the single index.html file. (Client-only demo)</footer>
+    </div>
+
+    <div class="panel" id="authPanel">
+      <!-- register form -->
+      <div id="registerBox">
+        <h3 style="margin:0 0 6px 0">Create account</h3>
+        <form id="registerForm">
+          <div>
+            <label for="rname">Full name</label>
+            <input id="rname" type="text" required placeholder="Your name" />
+          </div>
+          <div>
+            <label for="remail">Email</label>
+            <input id="remail" type="email" required placeholder="you@example.com" />
+          </div>
+          <div>
+            <label for="rpass">Password</label>
+            <input id="rpass" type="password" required placeholder="min 6 chars" />
+          </div>
+
+          <div class="row" style="margin-top:8px">
+            <button type="submit" class="btn btn-primary">Register</button>
+            <
